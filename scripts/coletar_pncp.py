@@ -6,7 +6,7 @@ Uso:  python scripts/coletar_pncp.py              rotina do GitHub (editais aber
 Sem chave de acesso e sem dependências além do Python 3.9+.
 Gera data/pncp.js, lido pela aba Concessões. O arquivo também guarda o histórico entre uma execução e outra.
 """
-import argparse, json, re, socket, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, json, re, socket, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -40,9 +40,28 @@ def limpo(s):
     return unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
 
 
-def chamar(caminho, tentativas=5, base=API, **q):
+# ---------- Ritmo: o PNCP limita consultas em sequência (HTTP 429) ----------
+INTERVALO = 2.5          # segundos entre o início de uma consulta e o da seguinte
+_trava, _livre = threading.Lock(), [0.0]
+
+
+def esperar_vez():
+    with _trava:
+        inicio = max(time.monotonic(), _livre[0])
+        _livre[0] = inicio + INTERVALO
+    time.sleep(max(0, inicio - time.monotonic()))
+
+
+def pausar(seg):
+    """Limite atingido: segura todas as consultas, não só a que recebeu o aviso."""
+    with _trava:
+        _livre[0] = max(_livre[0], time.monotonic() + seg)
+
+
+def chamar(caminho, tentativas=7, base=API, **q):
     url = base + caminho + ("?" + urllib.parse.urlencode(q) if q else "")
     for t in range(tentativas):
+        esperar_vez()
         try:
             r = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0 (monitor-novas-areas)"})
             with urllib.request.urlopen(r, timeout=90) as f:
@@ -52,6 +71,10 @@ def chamar(caminho, tentativas=5, base=API, **q):
             if e.code in (400, 404, 422):
                 raise RuntimeError(f"HTTP {e.code}: {e.read()[:160]!r}")
             erro = f"HTTP {e.code}"
+            if e.code == 429:
+                ra = e.headers.get("Retry-After") or ""
+                pausar(min(int(ra), 180) if ra.isdigit() else 30 * (t + 1))
+                continue
         except Exception as e:  # rede instável, tempo esgotado, resposta cortada
             erro = f"{type(e).__name__}: {getattr(e, 'reason', None) or e}"
         time.sleep(4 * (t + 1))
@@ -60,14 +83,14 @@ def chamar(caminho, tentativas=5, base=API, **q):
 
 def conferir_acesso():
     """Teste rápido antes das consultas: sem conexão, para logo e diz o motivo em vez de insistir em cada uma."""
-    for t in range(3):
+    for t in range(6):
         try:
             with socket.create_connection(("pncp.gov.br", 443), timeout=20):
                 return
         except OSError as e:
             erro = f"{type(e).__name__}: {e}"
             print(f"Tentativa {t + 1}: sem conexão com pncp.gov.br ({erro})", file=sys.stderr, flush=True)
-            time.sleep(15)
+            time.sleep(45)
     sys.exit(f"O PNCP não aceitou conexão deste servidor ({erro}). O arquivo anterior foi mantido.")
 
 
@@ -116,13 +139,13 @@ def resultado(i):
     cnpj, ano, seq = i["link"].split("/")[-3:]
     c = f"orgaos/{cnpj}/compras/{ano}/{seq}/itens"
     try:
-        it = chamar(c, tentativas=3, base=DETALHE)
+        it = chamar(c, tentativas=5, base=DETALHE)
         if not isinstance(it, list) or not it:
             return
         i["resultado"] = it[0].get("situacaoCompraItemNome")
         i["itens"] = len(it)
         if it[0].get("temResultado"):
-            rs = chamar(f"{c}/{it[0]['numeroItem']}/resultados", tentativas=3, base=DETALHE)
+            rs = chamar(f"{c}/{it[0]['numeroItem']}/resultados", tentativas=5, base=DETALHE)
             if isinstance(rs, list) and rs:
                 v = rs[0]
                 i["vencedor"] = v.get("nomeRazaoSocialFornecedor") if v.get("tipoPessoa") == "PJ" else "Pessoa física"
@@ -159,7 +182,7 @@ def main():
     vistos, falhas = {}, []
     if o.reusar:
         vistos, ts = {x["numeroControlePNCP"]: x for x in json.loads(Path(o.reusar).read_text(encoding="utf-8"))}, []
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:
         for (ep, q), regs, erro in ex.map(tarefa, ts):
             for x in regs:
                 vistos[x["numeroControlePNCP"]] = x
@@ -192,7 +215,7 @@ def main():
             except (RuntimeError, KeyError):
                 falhas.append(f"atualização de {k}")
     lista = sem_repetidos(itens.values())
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         falhas += [e for e in ex.map(resultado, lista) if e]
     r = {"atualizado": agora.isoformat(timespec="minutes"), "consultas": len(ts), "examinados": len(vistos), "falhas": falhas,
          "itens": sorted(lista, key=lambda i: i["publicado"], reverse=True)}
