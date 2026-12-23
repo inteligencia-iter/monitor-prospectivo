@@ -1,0 +1,12 @@
+/* Só a aba Concessões: nenhum estilo das outras abas é alterado aqui */
+.cc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+.cc-i{border-top:1px solid var(--l3);padding-top:16px;font-size:15px}.cc-i p{margin:8px 0}
+.cc-i h3{font-size:19px;font-weight:700;margin:2px 0 8px}.cc-i .cc-m{font-size:14px;color:var(--mut);margin:0}
+.cc-i .cc-e{display:inline-block;border-radius:8px;padding:4px 10px;font-weight:500;font-size:14px;margin:0 0 4px}
+.cc-aberto{background:var(--teal)}.cc-caminho{background:var(--indigo);color:#fff}.cc-definir{background:#fbdde5}.cc-concedida{background:#e4eaed}
+.cc-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:12px 0}.cc-f dt{margin:0;color:var(--mut);font-weight:400;font-size:13px}.cc-f dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.cc-i .cc-s{font-size:13px;color:var(--mut)}
+.cc-res{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.cc-res p{margin:0}
+#pnBox{scroll-margin-top:80px}#pnTab{min-width:860px}#pnTab td{vertical-align:top}#pnTab td:first-child{width:40%}#pnTab small{display:block;color:var(--mut);font-size:13px;margin-top:3px}#pnTab td:nth-child(n+3):nth-child(-n+5){white-space:nowrap}
+.cc-t{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:500}
+@media(max-width:760px){.cc-g{grid-template-columns:minmax(0,1fr)}}
