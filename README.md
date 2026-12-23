@@ -11,7 +11,7 @@ O site é publicado no GitHub Pages pela rotina `.github/workflows/atualizar.yml
 
 A rotina `.github/workflows/atualizar.yml` roda às segundas, quartas e sextas, às 9h de Brasília, consulta a API pública do PNCP, grava `data/pncp.js` e publica o site. Não precisa de chave de acesso. O GitHub pode atrasar o horário.
 
-- **Rodar à mão:** `python scripts/coletar_pncp.py` (4 a 5 minutos). Para refazer o histórico: `--dias 364`, cerca de 11 minutos.
+- **Rodar à mão:** `python scripts/coletar_pncp.py` (5 a 15 minutos, conforme o PNCP). Para refazer o histórico: `--dias 364`, 20 minutos ou mais.
 - **Mudar cidades ou palavras do filtro:** variáveis `CIDADES`, `CONCESSAO`, `TURISMO` e `FORA`, no início do script.
 - **Se a API falhar:** o script tenta de novo e, se nada responder, mantém o arquivo anterior. A aba avisa quando os dados passam de 4 dias.
 - **O que não aparece:** projetos ainda sem edital, licitações em pregão ou dispensa e o que o órgão não enviou ao PNCP. O Passeio do Macuco (ICMBio), por exemplo, não foi encontrado.
