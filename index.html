@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Monitor de Novas Áreas</title>
+<meta name="claude:search" content="Painel de prospecção turística com seis municípios da Região Sul do Brasil. Compara demanda, gasto, permanência, perfil, atividades e avaliação dos turistas, com índice de pesos ajustáveis, simulador de receita, ficha por área, base de dados pesquisável e radar de concessões turísticas por cidade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/concessoes.css">
+</head>
+<body>
+<header class="topo"><div class="w">
+  <a href="#visao" class="marca"><img src="assets/logo-grupo-iter-color.png" alt="Grupo Iter" width="149" height="36"><span>Monitor de Novas Áreas</span></a>
+  <nav id="nav" aria-label="Seções">
+    <a href="#visao">Visão geral</a><a href="#viabilidade">Viabilidade</a><a href="#areas">Áreas</a><a href="#comparar">Comparar</a><a href="#tendencias">Tendências</a><a href="#dados">Dados</a><a href="#concessoes">Concessões</a>
+  </nav></div></header>
+<main>
+
+<section id="v-visao" class="view">
+  <div class="hero"><div class="w heroGrid">
+    <div>
+      <h1 id="heroTit"></h1>
+      <p id="heroTxt"></p>
+      <ol id="heroRank" class="hrank"></ol>
+      <p class="mini">Índice de 0 a 100 com os pesos padrão. É uma triagem deste monitor: a PNDT não publica ranking entre municípios.</p>
+    </div>
+    <figure><svg id="mapaSul" role="img" aria-label="Mapa da Região Sul com as áreas pesquisadas"></svg>
+      <figcaption>Tamanho do círculo: demanda turística estimada. Clique em uma área para abrir a ficha.</figcaption></figure>
+  </div></div>
+  <div class="w">
+    <h2>Onde cada área é forte</h2>
+    <p class="sub">Percentual de turistas em cada critério. Demanda é relativa à maior área (100).</p>
+    <div class="scroll"><table class="heat" id="tabDim"></table></div>
+    <div class="duas">
+      <div><h2>Gasto com atrativos e permanência andam juntos</h2>
+        <p class="sub">Tamanho do círculo: demanda turística estimada.</p>
+        <svg id="disp" class="chart" role="img" aria-label="Dispersão entre gasto com atrativos e permanência"></svg></div>
+      <div><h2>Quanto o turista gasta com atrativos e passeios</h2>
+        <p class="sub">% dos entrevistados por faixa de gasto estimado na viagem.</p>
+        <div id="gastoAtr"></div></div>
+    </div>
+    <h2>Leitura para prospecção</h2>
+    <p class="sub">Interpretação deste monitor a partir dos dados do caderno.</p>
+    <div id="leituras" class="leituras"></div>
+    <h2>Antes de decidir</h2>
+    <div id="avisos" class="avisos"></div>
+  </div>
+</section>
+
+<section id="v-viabilidade" class="view"><div class="w">
+  <h1>Viabilidade</h1>
+  <p class="sub grande">Ajuste os pesos ao seu tipo de negócio e veja se a ordem das áreas se sustenta.</p>
+  <div class="duas pesos">
+    <div><div id="presets" class="chips" role="group" aria-label="Modelos de peso"></div><div id="sliders"></div></div>
+    <div><h2>Índice com os seus pesos</h2><div id="rank"></div>
+  <h2 style="margin-top:36px">A ordem resiste a outros pesos?</h2>
+  <p class="sub">5.000 combinações aleatórias de pesos para os mesmos seis critérios. Quanto mais perto de 100%, menos o resultado depende da sua escolha.</p>
+  <div class="scroll"><table id="robust"></table></div></div>
+  </div>
+  <h2>Simulador de receita</h2>
+  <p class="sub">Demanda estimada × turistas que gastam com atrativos × captação × ticket. Captação e ticket são premissas suas, não dados do caderno.</p>
+  <div class="simctl">
+    <label for="cap"><span>Captação: <output id="capO"></output></span><input type="range" id="cap" min="0.5" max="30" step="0.5" value="5"></label>
+    <label for="tic">Ticket médio (R$)<input type="number" id="tic" min="1" max="2000" step="5" value="100" inputmode="numeric"></label>
+  </div>
+  <div class="scroll"><table id="sim"></table></div>
+  <p class="nota">A demanda (DT) é a estimativa operacional da Tabela 1 do caderno, derivada da PNAD Contínua Turismo 2024. Não é contagem oficial de turistas, e o caderno não detalha a unidade. Use o resultado para comparar áreas, não como projeção de receita.</p>
+</div></section>
+
+<section id="v-areas" class="view"><div class="w">
+  <div id="areaSel" class="chips" role="group" aria-label="Escolha a área"></div>
+  <div id="ficha"></div>
+</div></section>
+
+<section id="v-comparar" class="view"><div class="w">
+  <h1>Comparar áreas</h1>
+  <div class="filtros"><label for="ind">Indicador<select id="ind"></select></label></div>
+  <p class="sub" id="indNota"></p>
+  <div class="scroll"><table class="heat" id="cmp"></table></div>
+  <p class="nota">Em negrito com ponto: a maior parcela da linha e as que empatam com ela, considerando 95% de confiança para a diferença entre duas amostras. Linhas em que nenhuma área chega a 3% ficam sem destaque. A coleta não foi aleatória simples, então a margem é uma referência.</p>
+</div></section>
+
+<section id="v-tendencias" class="view"><div class="w">
+  <h1>Tendências e sinais de demanda</h1>
+  <p class="sub grande">O caderno traz uma única coleta, sem série histórica. O que segue são sinais do momento, a confirmar nas próximas edições.</p>
+  <div id="sinais" class="sinais"></div>
+  <h2>O que o turista faz em cada área</h2>
+  <p class="sub">% dos entrevistados, múltipla resposta. Células claras em segmentos fortes nas áreas vizinhas podem indicar demanda ainda não atendida, ou falta de interesse.</p>
+  <div class="scroll"><table class="heat" id="tAtv"></table></div>
+  <h2>Como o turista escolhe o destino</h2>
+  <p class="sub">Meio de informação mais importante, % dos entrevistados.</p>
+  <div class="scroll"><table class="heat" id="tInf"></table></div>
+  <h2>De onde vem o turista brasileiro</h2>
+  <p class="sub">% dos residentes no Brasil. Estados com 5% ou mais em pelo menos uma área.</p>
+  <div class="scroll"><table class="heat" id="tEst"></table></div>
+  <h2>De onde vem o turista estrangeiro</h2>
+  <p class="sub">% dos residentes no exterior. Países com 7% ou mais em pelo menos uma área. As bases são pequenas: veja o número no topo de cada coluna.</p>
+  <div class="scroll"><table class="heat" id="tPai"></table></div>
+</div></section>
+
+<section id="v-dados" class="view"><div class="w">
+  <h1>Base de dados</h1>
+  <p class="sub grande">Todos os valores dos boletins municipais, um por linha, com a página do PDF para conferência.</p>
+  <div class="filtros">
+    <label for="fA">Área<select id="fA"></select></label><label for="fB">Bloco<select id="fB"></select></label>
+    <label for="fT">Buscar<input id="fT" type="search" placeholder="ex.: ecoturismo"></label>
+    <button id="copiar" type="button">Copiar seleção (CSV)</button><span id="baixar"></span>
+  </div>
+  <p class="sub" id="cont" aria-live="polite"></p>
+  <div class="scroll"><table id="base"></table></div>
+  <button id="mais" type="button" class="sec">Mostrar mais</button>
+  <h2>Método</h2>
+  <div class="metodo" id="metodo"></div>
+</div></section>
+
+<section id="v-concessoes" class="view"><div class="w">
+  <h1>Concessões</h1>
+  <p class="sub grande">Projetos públicos de turismo, lazer e eventos nas cidades mapeadas, do projeto de lei ao contrato.</p>
+  <div id="ccCid" class="chips" role="group" aria-label="Filtrar por cidade"></div>
+  <div class="cc-res"><p id="ccRes" aria-live="polite"></p><p id="pnRes" aria-live="polite"></p><button type="button" id="pnIr">Ver lista do PNCP</button></div>
+  <div id="ccLista"></div>
+  <div id="pnBox">
+    <h2>Direto do PNCP</h2>
+    <p class="sub">Editais de concessão, permissão de uso e parceria ligados a turismo e lazer, publicados no Portal Nacional de Contratações Públicas nos últimos 12 meses.</p>
+    <div class="scroll"><table id="pnTab"></table></div>
+    <p class="nota"><span id="pnData"></span> A situação é a que cada órgão registrou, e muitos não atualizam o resultado. Uma licitação pode aparecer aqui e também nos projetos acima.</p>
+  </div>
+  <h2>Sobre este levantamento</h2>
+  <p class="nota">Os projetos com leitura foram levantados à mão em <span id="ccData"></span>, em portais oficiais e na imprensa local, e não se atualizam sozinhos. A lista do PNCP é automática. Nenhuma das duas vem do caderno da PNDT nem cobre os diários oficiais, então pode haver projetos fora daqui. Confirme prazos e valores no edital antes de decidir.</p>
+</div></section>
+</main>
+<footer><div class="w"><p>Fonte dos dados: Pesquisa Nacional de Demanda Turística (PNDT) 2026, Caderno Regional Sul, Observatório Nacional de Turismo Sustentável, edição v14 (13/11/2026). Índice, simulação e leituras são elaboração própria.</p></div></footer>
+<div id="tip" role="status"></div>
+<!-- Uma linha por caderno. Ex.: <script src="data/nordeste.js"></script> -->
+<script src="data/sul.js"></script>
+<script src="data/mapas.js"></script>
+<script src="data/leituras.js"></script>
+<script src="data/concessoes.js"></script>
+<script src="data/pncp.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/concessoes.js"></script>
+</body>
+</html>
