@@ -6,7 +6,7 @@ Uso:  python scripts/coletar_pncp.py              rotina do GitHub (editais aber
 Sem chave de acesso e sem dependências além do Python 3.9+.
 Gera data/pncp.js, lido pela aba Concessões. O arquivo também guarda o histórico entre uma execução e outra.
 """
-import argparse, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, json, re, socket, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -53,9 +53,22 @@ def chamar(caminho, tentativas=5, base=API, **q):
                 raise RuntimeError(f"HTTP {e.code}: {e.read()[:160]!r}")
             erro = f"HTTP {e.code}"
         except Exception as e:  # rede instável, tempo esgotado, resposta cortada
-            erro = type(e).__name__
+            erro = f"{type(e).__name__}: {getattr(e, 'reason', None) or e}"
         time.sleep(4 * (t + 1))
     raise RuntimeError(erro)
+
+
+def conferir_acesso():
+    """Teste rápido antes das consultas: sem conexão, para logo e diz o motivo em vez de insistir em cada uma."""
+    for t in range(3):
+        try:
+            with socket.create_connection(("pncp.gov.br", 443), timeout=20):
+                return
+        except OSError as e:
+            erro = f"{type(e).__name__}: {e}"
+            print(f"Tentativa {t + 1}: sem conexão com pncp.gov.br ({erro})", file=sys.stderr, flush=True)
+            time.sleep(15)
+    sys.exit(f"O PNCP não aceitou conexão deste servidor ({erro}). O arquivo anterior foi mantido.")
 
 
 def tarefa(t):
@@ -141,6 +154,8 @@ def main():
     ts += [("publicacao", dict(janela, codigoModalidadeContratacao=m, uf=u, codigoMunicipioIbge=i)) for u, i, _ in CIDADES.values() for m in COMUNS]
     ts += [("publicacao", dict(janela, codigoModalidadeContratacao=m, cnpj=c)) for c in ORGAOS_FEDERAIS for m in (4, 5, 10)]
 
+    if not o.reusar:
+        conferir_acesso()
     vistos, falhas = {}, []
     if o.reusar:
         vistos, ts = {x["numeroControlePNCP"]: x for x in json.loads(Path(o.reusar).read_text(encoding="utf-8"))}, []
