@@ -1,0 +1,27 @@
+/* Leitura analítica por área: interpretação da equipe, não texto do caderno. Edite aqui. */
+window.LEITURAS={
+"Curitiba":{tese:"Maior mercado, mas o turista quase não paga por atrativo",
+ oportunidade:"Tem a maior demanda estimada do grupo e forte interesse por passeios urbanos (77%) e ecoturismo (39%). Eventos e negócios somam 37% das viagens, um público pouco explorado para experiências de fim de tarde e de meio período.",
+ risco:"51% não gastaram nada com atrativos e passeios, a maior parcela entre as seis áreas. 78% das entrevistas foram feitas no Jardim Botânico, que é gratuito: o gasto pode estar subestimado e o ecoturismo, superestimado.",
+ validar:"Disposição a pagar entre quem viaja a eventos e negócios, medida fora do Jardim Botânico."},
+"Foz do Iguaçu":{tese:"Vocação de natureza com gasto alto, em um mercado menor",
+ oportunidade:"68% fazem ecoturismo e 71% gastam com atrativos. A satisfação com os serviços nos atrativos é de 98%. O turista já chega disposto a pagar por experiência.",
+ risco:"Menor demanda estimada do grupo (166.590). A conectividade tem a pior avaliação do destino (79% positivas). Quase toda a coleta (98%) ocorreu em rodoviária e aeroporto, com pouca presença de quem chega de carro.",
+ validar:"Oferta concorrente de atrativos e espaço para mais uma parada em um roteiro que já dura 3 noites na mediana."},
+"Gramado":{tese:"Maior gasto e maior permanência, com sinal de teto de preço",
+ oportunidade:"Metade gasta mais de R$ 1.000 com atrativos e passeios, 93% vêm a lazer e 58% ficam 5 noites ou mais. 37% viajam em família com crianças.",
+ risco:"Preço é o ponto fraco: só 64% de avaliações positivas e 11% negativas. O ecoturismo aparece em menos de 1% das respostas. Toda a coleta foi feita em três pontos turísticos, o que favorece o perfil de lazer.",
+ validar:"Se o ecoturismo quase nulo indica falta de oferta conhecida ou falta de interesse. A resposta muda o produto."},
+"Porto Alegre":{tese:"Muita gente paga, mas pouco, e há espaço para um produto melhor",
+ oportunidade:"84% gastam algo com atrativos, uma das maiores parcelas do grupo. A satisfação com os serviços nos atrativos é a menor (86% positivas, só 17% de nota 10): a qualidade é um caminho para se diferenciar.",
+ risco:"Lazer é só 34% das viagens e 44% dos turistas brasileiros vêm do próprio estado. O gasto se concentra até R$ 200 e a renda informada é a mais baixa do grupo.",
+ validar:"Demanda do público regional por um atrativo de ticket acessível e visita repetida."},
+"Balneário Camboriú":{tese:"Destino bem avaliado e de retorno, com gasto baixo em atrativos",
+ oportunidade:"Os serviços nos atrativos têm 100% de avaliações positivas e 37% já visitaram mais de 4 vezes, base para produtos de recorrência. 20% viajam em família com crianças.",
+ risco:"36% não gastam com atrativos e cerca de 9% passam de R$ 500. Sol e praia (76%) domina. 43% da coleta foi na rodoviária, o que puxa o perfil para um gasto menor.",
+ validar:"O gasto na alta temporada: a coleta ocorreu entre setembro e outubro, antes do verão."},
+"Florianópolis":{tese:"Escala, estadia longa e público internacional",
+ oportunidade:"Segunda maior demanda estimada, 52% ficam 5 noites ou mais e 33% moram no exterior, com o Chile à frente (45% dos estrangeiros). 98% avaliam bem os serviços nos atrativos.",
+ risco:"30% não gastam com atrativos e só 9% citam ecoturismo. Preços têm 83% de avaliações positivas, entre as menores do destino.",
+ validar:"Interesse por natureza e aventura entre argentinos e chilenos no verão, com cotação de preço em moeda local."}
+};
