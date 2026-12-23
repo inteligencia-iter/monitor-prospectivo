@@ -1,0 +1,50 @@
+# Segunda, quarta e sexta, às 9h de Brasília: consulta o PNCP, grava data/pncp.js e publica o site no GitHub Pages.
+name: Atualizar PNCP e publicar
+on:
+  schedule:
+    - cron: "0 12 * * 1,3,5"   # 12h UTC = 9h em Brasília; seg, qua e sex
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+  push:
+    branches: [main]
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  coletar:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar a API do PNCP
+        run: python3 scripts/coletar_pncp.py
+      - name: Gravar a atualização
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pncp.js
+          git diff --cached --quiet || git commit -m "Atualiza dados do PNCP"
+          git push
+  publicar:
+    needs: coletar
+    if: always()            # publica mesmo se o PNCP estiver fora do ar, com os últimos dados bons
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: pages
+        uses: actions/deploy-pages@v4
