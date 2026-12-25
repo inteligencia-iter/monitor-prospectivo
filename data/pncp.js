@@ -1,8 +1,8 @@
 /* Gerado por scripts/coletar_pncp.py. Não edite à mão. */
 window.PNCP={
- "atualizado": "2026-12-23T15:39-03:00",
+ "atualizado": "2026-12-25T15:07-03:00",
  "consultas": 57,
- "examinados": 2950,
+ "examinados": 2952,
  "falhas": [],
  "itens": [
   {
